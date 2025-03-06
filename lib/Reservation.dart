@@ -5,6 +5,8 @@ void main() {
 }
 
 class DriveMateApp extends StatelessWidget {
+  const DriveMateApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -15,6 +17,8 @@ class DriveMateApp extends StatelessWidget {
 }
 
 class ReservationScreen extends StatelessWidget {
+  const ReservationScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

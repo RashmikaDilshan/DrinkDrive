@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(DriveMateApp());
+  runApp(const DriveMateApp());
 }
 
 class DriveMateApp extends StatelessWidget {
@@ -11,7 +11,7 @@ class DriveMateApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: ReservationScreen(),
+      home: const ReservationScreen(),
     );
   }
 }
@@ -131,10 +131,9 @@ class ReservationScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       child: DropdownButtonFormField<String>(
+        value: null,
         dropdownColor: Colors.grey[900], // Dropdown background color
-        decoration: InputDecoration(
-          border: InputBorder.none,
-        ),
+        decoration: InputDecoration(border: InputBorder.none),
         items: ["Location 1", "Location 2"].map((String value) {
           return DropdownMenuItem<String>(
             value: value,

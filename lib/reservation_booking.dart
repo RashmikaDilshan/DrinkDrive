@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const DriveMateApp());
+  runApp(MaterialApp( home: DriveMateApp()));
 }
 
 class DriveMateApp extends StatelessWidget {

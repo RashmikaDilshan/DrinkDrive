@@ -1,3 +1,4 @@
+import 'package:drink_and_drive/login_page.dart';
 import 'package:flutter/material.dart';
 
 import 'reservation_booking.dart';
@@ -7,7 +8,7 @@ void main() {
     MaterialApp(
     initialRoute: "/",
     routes: {
-      "/": (context) => DriveMateApp(),
+      "/": (context) => LoginPage(),
       "/reservation_booking": (context) => DriveMateApp()
     },
   ),);

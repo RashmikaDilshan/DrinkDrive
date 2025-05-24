@@ -1,89 +1,85 @@
 import 'package:flutter/material.dart';
 
-//This is login page of our application
-class LoginPage extends StatelessWidget {
-  const LoginPage({super.key});
+//This is first page of application
+class FirstPage extends StatelessWidget {
+  const FirstPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 255, 255, 255),
-      appBar: AppBar(backgroundColor: const Color.fromARGB(255, 255, 255, 255)),
-      body: Center(
-        child: Column(
+    return MaterialApp(
+      home: Scaffold(
+        backgroundColor: const Color.fromRGBO(0, 0, 0, 1),
+        appBar: AppBar(
+          toolbarHeight: 150,
+          title: SmallImage(
+            imgPath: "lib/assets/topicLogo.png",
+            height: 250,
+            width: 250,
+          ),
+          centerTitle: true,
+          backgroundColor: Colors.black,
+        ),
+        body: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            SizedBox(height: 0),
-            SmallImage(
-              imgPath: "assets/images/driverLogo.png",
-              height: 150,
-              width: 150,
+            Column(
+              children: [
+                CustomText(
+                  sampleTxt: "YOUR" + "\n" + "PROFESSIONAL",
+                  sampleTxtColor: const Color.fromRGBO(126, 126, 126, 126),
+                  padding: EdgeInsets.only(left: 15),
+                ),
+                CustomText(
+                  sampleTxt: "DRINK DRIVE" + "\n" + "PARTNER",
+                  sampleTxtColor: Colors.white,
+                  fontSize: 52,
+                  padding: EdgeInsets.only(left: 15),
+                ),
+              ],
             ),
             Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SizedBox(height: 10),
-                TextInputForm(hintTxt: "username"),
+                CustomButton(
+                  btnName: "Login",
+                  btnColor: const Color.fromARGB(83, 83, 83, 1),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (BuildContext context) => const FirstPage(),
+                      ),
+                    );
+                  },
+                  fontSize: 20,
+                ),
                 SizedBox(height: 20),
-                TextInputForm(hintTxt: "password"),
+                CustomButton(
+                  btnName: "Register",
+                  btnColor: const Color.fromARGB(83, 83, 83, 1),
+                  onTap: () {},
+                  fontSize: 20,
+                ),
+              ],
+            ),
+            Column(
+              children: [
                 CustomText(
-                  sampleTxt: "Forget name or password",
-                  sampleTxtColor: const Color.fromARGB(255, 0, 0, 0),
+                  sampleTxt:
+                      "By pressing on â€œContinue with...â€ you agree to our ",
+                  sampleTxtColor: Colors.white,
                   fontSize: 14,
-                  backgroungColor: Colors.white,
+                  padding: EdgeInsets.all(0),
+                  alignment: Alignment.bottomCenter,
+                ),
+                CustomText(
+                  sampleTxt: "Prvacy Policy and Terms and Condition",
+                  sampleTxtColor: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  padding: EdgeInsets.all(0),
                   alignment: Alignment.bottomCenter,
                 ),
               ],
-            ),
-            CustomButton(
-              btnName: "Login",
-              btnColor: const Color.fromARGB(82, 56, 55, 55),
-              onTap: () {},
-              fontSize: 18,
-            ),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                IconButton(
-                  onPressed: () {},
-                  icon: SmallImage(
-                    imgPath: "assets/images/googleLogo.png",
-                    height: 40,
-                    width: 40,
-                  ),
-                ),
-                IconButton(
-                  onPressed: () {},
-                  iconSize: 50,
-                  icon: SmallImage(
-                    imgPath: "assets/images/facebook.png",
-                    height: 35,
-                    width: 40,
-                  ),
-                ),
-                IconButton(
-                  onPressed: () {},
-                  iconSize: 50,
-                  icon: SmallImage(
-                    imgPath: "assets/images/appleLogo.png",
-                    height: 70,
-                    width: 70,
-                  ),
-                ),
-              ],
-            ),
-            TextButton(
-              onPressed: () {},
-              child: CustomText(
-                backgroungColor: Colors.white,
-                sampleTxt: "New to DriveMate? Register",
-                sampleTxtColor: Colors.black,
-                fontSize: 14,
-                fontWeight: FontWeight.normal,
-                alignment: Alignment.bottomCenter,
-              ),
             ),
           ],
         ),

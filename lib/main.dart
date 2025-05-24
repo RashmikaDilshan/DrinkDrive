@@ -1,20 +1,18 @@
-import 'package:drink_and_drive/login_page.dart';
+import 'screens/login_page.dart';
 import 'package:flutter/material.dart';
-
-import 'reservation_booking.dart';
+import 'screens/reservation_booking.dart';
 
 void main() {
   runApp(
     MaterialApp(
-    initialRoute: "/",
-    routes: {
-      "/": (context) => LoginPage(),
-      "/reservation_booking": (context) => DriveMateApp()
-    },
-  ),);
+      initialRoute: "/",
+      routes: {
+        "/": (context) => LoginPage(),
+        "/reservation_booking": (context) => DriveMateApp()
+      },
+    ),
+  );
 }
-
-
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

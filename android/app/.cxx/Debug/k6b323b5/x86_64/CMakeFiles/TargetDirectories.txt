@@ -1,2 +1,0 @@
-/home/viduranga/NSBM/MAD/drink/android/app/.cxx/Debug/k6b323b5/x86_64/CMakeFiles/edit_cache.dir
-/home/viduranga/NSBM/MAD/drink/android/app/.cxx/Debug/k6b323b5/x86_64/CMakeFiles/rebuild_cache.dir

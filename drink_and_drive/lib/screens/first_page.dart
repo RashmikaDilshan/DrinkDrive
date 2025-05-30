@@ -1,5 +1,5 @@
 import 'package:drink_and_drive/screens/login_page.dart';
-import 'package:drink_and_drive/screens/register_page.dart';
+import 'package:drink_and_drive/screens/registration_page.dart';
 import 'package:flutter/material.dart';
 
 //This is first page of application
@@ -61,7 +61,7 @@ class FirstPage extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => const RegisterPage()),
+                          builder: (context) => const RegistrationPage()),
                     );
                   },
                   fontSize: 20,
@@ -72,7 +72,7 @@ class FirstPage extends StatelessWidget {
               children: [
                 CustomText(
                   sampleTxt:
-                      "By pressing on â€œContinue with...â€ you agree to our ",
+                      "By pressing on ... Continue with... you agree to our ",
                   sampleTxtColor: Colors.white,
                   fontSize: 14,
                   padding: EdgeInsets.all(0),

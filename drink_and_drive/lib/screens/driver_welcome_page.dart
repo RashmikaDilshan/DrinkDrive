@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:drink_and_drive/widgets/ctxt.dart';
+import 'package:drink_and_drive/widgets/Custom_TEXT.dart';
 
 // Driver page after navigating from DRIVER button
 class DriverPage extends StatelessWidget {
@@ -17,7 +17,7 @@ class DriverPage extends StatelessWidget {
       body: GestureDetector(
         onTap: () {},
         child: const Center(
-          child: CtmText(
+          child: CustomText(
             sampleTxt: "Welcome, Driver!",
             sampleTxtColor: Colors.white,
             fontSize: 24,
@@ -30,4 +30,6 @@ class DriverPage extends StatelessWidget {
   }
 }
 
-
+class LandingPage {
+  const LandingPage();
+}

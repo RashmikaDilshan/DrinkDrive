@@ -1,9 +1,12 @@
-import 'package:drink_and_drive/screens/customer_dashboard.dart';
+import 'package:drink_and_drive/screens/completed_jobs_page.dart';
+import 'package:drink_and_drive/screens/driver_dashboard.dart';
+import 'package:drink_and_drive/screens/job_page.dart';
+import 'package:drink_and_drive/screens/passenger_dashboard.dart';
 import 'package:drink_and_drive/screens/first_page.dart';
 import 'package:drink_and_drive/screens/login_page.dart';
-import 'package:drink_and_drive/screens/register_page.dart';
+import 'package:drink_and_drive/screens/registration_page.dart';
+import 'package:drink_and_drive/screens/ride_tracking_page.dart';
 import 'package:flutter/material.dart';
-import 'screens/reservation_booking.dart';
 
 void main() async {
   runApp(
@@ -12,9 +15,13 @@ void main() async {
       routes: {
         '/': (context) => const FirstPage(),
         '/login': (context) => const LoginPage(),
-        '/register': (context) => const RegisterPage(),
-        "/reservation_booking": (context) => DriveMateApp(),
-        "/cutomer_dash": (context) => ErrPage()
+        '/register': (context) => const RegistrationPage(),
+        '/driver_dashboard': (context) => DriverDashboard(),
+        '/passenger_dashboard': (context) => const PassengerDashboard(),
+        '/job_page': (context) => JobPage(jobId: ''), // Dynamic jobId
+        '/completed_jobs': (context) => CompletedJobsPage(),
+        '/ride_tracking': (context) =>
+            const RideTrackingPage(jobId: '', driverId: ''),
       },
     ),
   );

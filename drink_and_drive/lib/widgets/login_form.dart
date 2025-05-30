@@ -1,6 +1,7 @@
-// mob/lib/widgets/login_form.dart
+import 'package:drink_and_drive/services/auth_service.dart';
+import 'package:drink_and_drive/widgets/cbtn.dart';
+import 'package:drink_and_drive/widgets/ctxt.dart';
 import 'package:flutter/material.dart';
-import 'package:drink_and_drive/services/api_service.dart';
 
 class LoginForm extends StatefulWidget {
   const LoginForm({super.key});
@@ -14,16 +15,12 @@ class LoginFormState extends State<LoginForm> {
   bool _obscurePassword = true;
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  bool _isLoading = false;
 
   String? _validateEmail(String? value) {
     if (value == null || value.isEmpty) {
       return 'Please enter your email';
     }
-    if (value.contains(' ')) {
-      return 'Email cannot contain spaces';
-    }
-    if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
+    if (value.contains(' ') || !value.contains('@') || !value.contains('.')) {
       return 'Enter a valid email';
     }
     return null;
@@ -33,46 +30,10 @@ class LoginFormState extends State<LoginForm> {
     if (value == null || value.isEmpty) {
       return 'Please enter your password';
     }
-    if (value.contains(' ')) {
-      return 'Password cannot contain spaces';
-    }
-    if (value.length < 8) {
-      return 'Password must be at least 8 characters long';
+    if (value.contains(' ') || value.length < 8) {
+      return 'Password must be at least 8 characters long with no spaces';
     }
     return null;
-  }
-
-  Future<void> _handleLogin() async {
-    if (_formKey.currentState!.validate()) {
-      setState(() {
-        _isLoading = true;
-      });
-      try {
-        final response = await ApiService().login(
-          _emailController.text,
-          _passwordController.text,
-        );
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Login successful: ${response['userId']}')),
-          );
-          // Navigate to appropriate screen (e.g., RolePage or ReservationScreen)
-          Navigator.pushNamed(context, '/reservation_booking');
-        }
-      } catch (e) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('$e')),
-          );
-        }
-      } finally {
-        if (mounted) {
-          setState(() {
-            _isLoading = false;
-          });
-        }
-      }
-    }
   }
 
   @override
@@ -87,11 +48,10 @@ class LoginFormState extends State<LoginForm> {
     return Form(
       key: _formKey,
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            padding: EdgeInsets.only(left: 15, right: 15),
+            padding: const EdgeInsets.symmetric(horizontal: 15),
             width: 380,
             child: TextFormField(
               controller: _emailController,
@@ -99,16 +59,16 @@ class LoginFormState extends State<LoginForm> {
               decoration: InputDecoration(
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(70),
-                  gapPadding: 4,
                 ),
                 hintText: "Email",
-                hintStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                hintStyle:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ),
           ),
-          SizedBox(height: 20),
+          const SizedBox(height: 20),
           Container(
-            padding: EdgeInsets.only(left: 15, right: 15),
+            padding: const EdgeInsets.symmetric(horizontal: 15),
             width: 380,
             child: TextFormField(
               controller: _passwordController,
@@ -117,10 +77,10 @@ class LoginFormState extends State<LoginForm> {
               decoration: InputDecoration(
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(70),
-                  gapPadding: 4,
                 ),
                 hintText: "Password",
-                hintStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                hintStyle:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 suffixIcon: IconButton(
                   icon: Icon(
                     _obscurePassword ? Icons.visibility_off : Icons.visibility,
@@ -134,39 +94,35 @@ class LoginFormState extends State<LoginForm> {
               ),
             ),
           ),
-          SizedBox(height: 15),
-          TextButton(
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Forgot Password feature coming soon')),
-              );
-            },
-            child: Text(
-              "Forgot name or password",
-              style: TextStyle(
-                color: Colors.black,
-                fontSize: 14,
-              ),
-            ),
+          const SizedBox(height: 20),
+          CtmText(
+            sampleTxt: "Forgot name or password?",
+            sampleTxtColor: Colors.black,
+            fontSize: 14,
+            backgroungColor: Colors.white,
+            alignment: Alignment.center,
           ),
-          SizedBox(height: 15),
-          _isLoading
-              ? CircularProgressIndicator()
-              : ElevatedButton(
-                  onPressed: _handleLogin,
-                  style: ElevatedButton.styleFrom(
-                    minimumSize: Size(350, 50),
-                    backgroundColor: Color.fromARGB(82, 56, 55, 55),
-                  ),
-                  child: Text(
-                    "Login",
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
+          const SizedBox(height: 15),
+          CtmButton(
+            btnName: "Login",
+            btnColor: const Color.fromARGB(82, 56, 55, 55),
+            fontSize: 18,
+            onTap: () async {
+              if (_formKey.currentState!.validate()) {
+                try {
+                  await AuthService().loginUser(
+                    _emailController.text,
+                    _passwordController.text,
+                  );
+                  Navigator.pushNamed(context, '/reservation_booking');
+                } catch (e) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(e.toString())),
+                  );
+                }
+              }
+            },
+          ),
         ],
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:drink_and_drive/services/auth_service.dart';
 import 'package:drink_and_drive/widgets/login_form.dart';
 import 'package:drink_and_drive/widgets/Custom_TEXT.dart';
 import 'package:flutter/material.dart';
@@ -59,7 +60,7 @@ class LoginPage extends StatelessWidget {
             TextButton(
               onPressed: () {},
               child: CustomText(
-                backgroungColor: Colors.white,
+                backgroundColor: Colors.white,
                 sampleTxt: "New to DriveMate? Register",
                 sampleTxtColor: Colors.black,
                 fontSize: 14,

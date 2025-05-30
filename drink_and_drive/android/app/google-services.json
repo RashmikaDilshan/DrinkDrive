@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "592233194226",
+    "project_id": "drivemate-ef14a",
+    "storage_bucket": "drivemate-ef14a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:592233194226:android:df69e3673dd5b65b94a66b",
+        "android_client_info": {
+          "package_name": "com.example.drink_and_drive"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEj7HI4gR8A98qYyfdSK1_ml93nqSLgns"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

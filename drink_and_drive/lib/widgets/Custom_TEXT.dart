@@ -10,7 +10,7 @@ class CustomText extends StatelessWidget {
     this.fontWeight = FontWeight.normal,
     this.padding = const EdgeInsets.all(0),
     this.alignment = Alignment.centerLeft,
-    this.backgroungColor = Colors.black,
+    this.backgroundColor = Colors.black,
   });
   final String sampleTxt;
   final Color sampleTxtColor;
@@ -18,14 +18,14 @@ class CustomText extends StatelessWidget {
   final FontWeight fontWeight;
   final EdgeInsets padding;
   final Alignment alignment;
-  final Color backgroungColor;
+  final Color backgroundColor;
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 700,
       alignment: alignment,
       padding: padding,
-      decoration: BoxDecoration(color: backgroungColor),
+      decoration: BoxDecoration(color: backgroundColor),
       child: Text(
         sampleTxt,
         style: TextStyle(
